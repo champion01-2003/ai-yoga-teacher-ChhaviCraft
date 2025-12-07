@@ -1,0 +1,16 @@
+# Python junk
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment (Don't upload this!)
+venv/
+env/
+.env
+
+# VS Code settings
+.vscode/
+
+# Large media files (Optional, if you have recorded videos)
+*.mp4
+*.avi

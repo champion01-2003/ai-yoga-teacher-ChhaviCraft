@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Yoga Teacher | Final Project</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    
+    <style>
+        /* --- CUSTOM FONTS --- */
+        .font-cyber { font-family: 'Orbitron', sans-serif; }
+        .font-body { font-family: 'Inter', sans-serif; }
+
+        /* --- ANIMATIONS --- */
+        .section { display: none; opacity: 0; transition: opacity 0.4s ease-in-out; }
+        .section.active { display: block; opacity: 1; }
+        
+         
+        
+        @keyframes scan {
+            0% { top: 0%; opacity: 0; }
+            50% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+        .scanner-line {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: #06b6d4; /* Cyan-500 */
+            box-shadow: 0 0 10px #06b6d4;
+            animation: scan 3s linear infinite;
+            pointer-events: none;
+        }
+
+        /* --- GLASSMORPHISM THEME --- */
+        .glass {
+            background: rgba(15, 23, 42, 0.75); /* Slate-900 with opacity */
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(56, 189, 248, 0.1); /* Light Cyan Border */
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* --- CUSTOM SCROLLBAR --- */
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #0891b2; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #06b6d4; }
+
+       
+        /* ... keep your fonts and glass classes ... */
+        .font-cyber { font-family: 'Orbitron', sans-serif; }
+        .font-body { font-family: 'Inter', sans-serif; }
+        .section { display: none; opacity: 0; transition: opacity 0.4s ease-in-out; }
+        .section.active { display: block; opacity: 1; }
+        
+        /* ... keep glass and scrollbar classes ... */
+        .glass {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(56, 189, 248, 0.1);
+        }
+        
+        /* ✅ NEW ANIMATED BACKGROUND */
+        
+        body {
+            /* FORCE the background color */
+            background-color: #0f172a !important;
+            
+            /* FORCE the animated gradient */
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 169, 255, 0.3), transparent 40%),
+                radial-gradient(circle at 90% 30%, rgba(255, 0, 150, 0.3), transparent 40%),
+                radial-gradient(circle at 50% 80%, rgba(0, 255, 150, 0.3), transparent 40%) !important;
+            
+            /* FORCE the animation settings */
+            background-size: 200% 200% !important;
+            background-attachment: fixed !important;
+            background-repeat: no-repeat !important;
+            
+            /* Run the animation */
+            animation: gradient-flow 15s ease-in-out infinite;
+        }
+
+        @keyframes gradient-flow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+
+        /* --- BACKGROUND GRID --- */
+        .bg-grid {
+            
+            background-image: 
+                linear-gradient(to right, rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+    </style>
+</head>
+<body class="text-slate-100 font-body min-h-screen overflow-x-hidden selection:bg-cyan-500 selection:text-black"></body>
+    <nav class="fixed top-0 w-full z-50 glass border-b border-cyan-900/30">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            
+            <div class="flex items-center gap-3 cursor-pointer group" onclick="switchTab('home')">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-cyan-600 to-blue-600 flex items-center justify-center text-xl shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition">
+                    🧘
+                </div>
+                <h1 class="text-xl font-cyber tracking-wider text-cyan-400 group-hover:text-white transition">
+                    <span>ChhaviCraft</span><span class="text-white group-hover:text-cyan-400 transition"></span>
+                </h1>
+            </div>
+            
+            <div class="hidden md:flex gap-1 bg-slate-800/50 p-1.5 rounded-xl border border-slate-700/50 backdrop-blur-md">
+                <button onclick="switchTab('home')" class="nav-btn px-5 py-2 text-xs font-bold uppercase tracking-wide rounded-lg hover:bg-slate-700 transition text-cyan-400 bg-slate-700/50">Home</button>
+                <button onclick="switchTab('architecture')" class="nav-btn px-5 py-2 text-xs font-bold uppercase tracking-wide rounded-lg hover:bg-slate-700 transition text-slate-400">System Arch</button>
+                <button onclick="switchTab('guide')" class="nav-btn px-5 py-2 text-xs font-bold uppercase tracking-wide rounded-lg hover:bg-slate-700 transition text-slate-400">Guide</button>
+                <button onclick="switchTab('future')" class="nav-btn px-5 py-2 text-xs font-bold uppercase tracking-wide rounded-lg hover:bg-slate-700 transition text-slate-400">Future</button>
+                <button onclick="switchTab('about')" class="nav-btn px-5 py-2 text-xs font-bold uppercase tracking-wide rounded-lg hover:bg-slate-700 transition text-slate-400">About</button>
+            </div>
+
+            <button onclick="switchTab('dashboard')" class="px-6 py-2.5 text-sm bg-gradient-to-r from-cyan-600 to-blue-600 rounded-lg shadow-lg hover:shadow-cyan-500/30 hover:scale-105 transition font-bold tracking-wide border border-cyan-400/20">
+                LAUNCH DEMO
+            </button>
+        </div>
+    </nav>
+
+    <div class="pt-32 pb-12 container mx-auto px-4 md:px-8 min-h-screen">
+
+        <div id="home" class="section active">
+            <div class="flex flex-col items-center text-center space-y-10 mt-10">
+                
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-green-500/30 bg-green-900/10 text-green-400 text-[10px] font-mono tracking-widest uppercase animate-pulse">
+                    <span class="w-1.5 h-1.5 rounded-full bg-green-400"></span>
+                    System Operational • Version 1.0
+                </div>
+
+                <h1 class="text-5xl md:text-8xl font-cyber font-black text-transparent bg-clip-text bg-gradient-to-b from-white via-cyan-100 to-slate-500 drop-shadow-2xl">
+                    CORRECT YOUR<br>POSE WITH AI
+                </h1>
+
+                <p class="text-slate-400 text-lg md:text-xl max-w-3xl leading-relaxed font-light">
+                    A real-time Computer Vision system powered by <strong class="text-cyan-400">MediaPipe</strong> & <strong class="text-blue-400">OpenCV</strong>. 
+                    Detects biomechanical errors instantly to prevent injury and optimize yoga form.
+                </p>
+
+                <div class="flex flex-col md:flex-row gap-6 pt-6">
+                    <button onclick="switchTab('dashboard')" class="group relative px-8 py-4 bg-cyan-600 text-white rounded-xl font-bold text-lg tracking-wide hover:bg-cyan-500 transition shadow-xl hover:shadow-cyan-500/25 overflow-hidden">
+                        <span class="relative z-10">START PRACTICE SESSION</span>
+                        <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+                    </button>
+                    
+                    <button onclick="switchTab('architecture')" class="px-8 py-4 bg-transparent border border-slate-600 text-slate-300 rounded-xl font-bold text-lg hover:border-cyan-400 hover:text-cyan-400 transition">
+                        How It Works
+                    </button>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-20 w-full text-left">
+                    <div class="glass p-8 rounded-2xl border-t-4 border-cyan-500 hover:-translate-y-2 transition duration-300">
+                        <div class="text-4xl mb-4">👁️</div>
+                        <h3 class="font-cyber text-xl mb-2 text-white">Pose Detection</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">Extracts 33 skeletal landmarks at 30 FPS using BlazePose topology for high-precision tracking.</p>
+                    </div>
+                    <div class="glass p-8 rounded-2xl border-t-4 border-purple-500 hover:-translate-y-2 transition duration-300">
+                        <div class="text-4xl mb-4">📐</div>
+                        <h3 class="font-cyber text-xl mb-2 text-white">Vector Math</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">Calculates Euclidean angles between Hip-Knee-Ankle vectors to determine geometric accuracy.</p>
+                    </div>
+                    <div class="glass p-8 rounded-2xl border-t-4 border-green-500 hover:-translate-y-2 transition duration-300">
+                        <div class="text-4xl mb-4">⚡</div>
+                        <h3 class="font-cyber text-xl mb-2 text-white">Instant Feedback</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">Provides sub-millisecond visual correction cues (Green/Red overlays) directly on the video feed.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="architecture" class="section">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-cyber text-white mb-4">SYSTEM ARCHITECTURE</h2>
+                    <p class="text-slate-400">A look under the hood of the ChhaviCraft Engine.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div class="space-y-6">
+                        <div class="glass p-8 rounded-2xl">
+                            <h3 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                                <span class="w-2 h-8 bg-cyan-500 rounded-full"></span> Tech Stack
+                            </h3>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="p-4 bg-slate-800/50 rounded-xl border border-slate-700 text-center hover:border-cyan-500/50 transition">
+                                    <div class="text-yellow-400 font-bold text-xl mb-1">Python 3.9</div>
+                                    <div class="text-[10px] uppercase tracking-wider text-slate-500">Backend Logic</div>
+                                </div>
+                                <div class="p-4 bg-slate-800/50 rounded-xl border border-slate-700 text-center hover:border-cyan-500/50 transition">
+                                    <div class="text-blue-400 font-bold text-xl mb-1">OpenCV</div>
+                                    <div class="text-[10px] uppercase tracking-wider text-slate-500">Image Processing</div>
+                                </div>
+                                <div class="p-4 bg-slate-800/50 rounded-xl border border-slate-700 text-center hover:border-cyan-500/50 transition">
+                                    <div class="text-cyan-400 font-bold text-xl mb-1">MediaPipe</div>
+                                    <div class="text-[10px] uppercase tracking-wider text-slate-500">ML Model</div>
+                                </div>
+                                <div class="p-4 bg-slate-800/50 rounded-xl border border-slate-700 text-center hover:border-cyan-500/50 transition">
+                                    <div class="text-green-400 font-bold text-xl mb-1">Flask</div>
+                                    <div class="text-[10px] uppercase tracking-wider text-slate-500">Web Server</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass p-8 rounded-2xl">
+                            <h3 class="text-2xl font-bold mb-4">Algorithm Flow</h3>
+                            <ol class="space-y-4 text-sm text-slate-300 list-decimal pl-5 marker:text-cyan-500 marker:font-bold">
+                                <li><strong>Input Capture:</strong> Webcam stream is captured frame-by-frame using OpenCV.</li>
+                                <li><strong>Preprocessing:</strong> Frames are resized (1280x720) and converted from BGR to RGB color space.</li>
+                                <li><strong>Landmark Extraction:</strong> MediaPipe Graph infers 33 3D coordinates (x, y, z).</li>
+                                <li><strong>Geometric Analysis:</strong> Custom Python logic calculates angles (Theta) between key joints.</li>
+                                <li><strong>Feedback Loop:</strong> Visual overlays are rendered and streamed back to the client via Flask Response.</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <div class="glass p-1 rounded-2xl flex items-center justify-center bg-black/40 border border-slate-700">
+                       <img src="/static/topology.png" 
+     class="w-full h-full object-contain rounded-xl opacity-90 hover:opacity-100 transition p-4 bg-white/5" 
+     alt="MediaPipe Topology">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="guide" class="section">
+             <div class="max-w-5xl mx-auto">
+                <h2 class="text-4xl font-cyber text-center mb-12">HOW TO USE</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="glass p-8 rounded-2xl relative overflow-hidden group hover:border-cyan-500 transition">
+                        <div class="absolute -right-4 -top-4 text-9xl font-black text-slate-800/50 group-hover:text-cyan-900/20 transition select-none">1</div>
+                        <h3 class="text-xl font-bold mb-4 relative z-10 text-cyan-300">Setup Camera</h3>
+                        <p class="text-slate-400 text-sm relative z-10 leading-relaxed">Place your device at waist height, about 5-6 feet away. Ensure the room is well-lit so your full body is visible in the frame.</p>
+                    </div>
+                    <div class="glass p-8 rounded-2xl relative overflow-hidden group hover:border-purple-500 transition">
+                        <div class="absolute -right-4 -top-4 text-9xl font-black text-slate-800/50 group-hover:text-purple-900/20 transition select-none">2</div>
+                        <h3 class="text-xl font-bold mb-4 relative z-10 text-purple-300">Select Asana</h3>
+                        <p class="text-slate-400 text-sm relative z-10 leading-relaxed">Navigate to the Dashboard and click on a pose from the menu (e.g., Warrior I, Tree Pose). The system will load the specific angle constraints.</p>
+                    </div>
+                    <div class="glass p-8 rounded-2xl relative overflow-hidden group hover:border-green-500 transition">
+                        <div class="absolute -right-4 -top-4 text-9xl font-black text-slate-800/50 group-hover:text-green-900/20 transition select-none">3</div>
+                        <h3 class="text-xl font-bold mb-4 relative z-10 text-green-300">Get Feedback</h3>
+                        <p class="text-slate-400 text-sm relative z-10 leading-relaxed">Perform the pose. <span class="text-green-400 font-bold">Green lines</span> mean your form is perfect. <span class="text-red-400 font-bold">Red lines</span> indicate you need to adjust your angle.</p>
+                    </div>
+                </div>
+             </div>
+        </div>
+
+        <div id="future" class="section">
+            <div class="max-w-4xl mx-auto text-center space-y-12">
+                <h2 class="text-4xl font-cyber mb-4">FUTURE ROADMAP</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto">This project is a foundational prototype. Here is how we plan to scale it into a commercial product.</p>
+                
+                <div class="grid md:grid-cols-2 gap-8 text-left">
+                    <div class="glass p-8 rounded-2xl border-l-4 border-cyan-500 hover:bg-slate-800/50 transition">
+                        <h3 class="text-xl font-bold mb-3 text-cyan-300">📱 Mobile App (React Native)</h3>
+                        <p class="text-slate-400 text-sm">Porting the TFLite models to run natively on iOS and Android devices, removing the need for a Python backend server.</p>
+                    </div>
+                    
+                    <div class="glass p-8 rounded-2xl border-l-4 border-purple-500 hover:bg-slate-800/50 transition">
+                        <h3 class="text-xl font-bold mb-3 text-purple-300">🩺 Medical Rehabilitation</h3>
+                        <p class="text-slate-400 text-sm">Adapting the angle-detection algorithms for physiotherapy, specifically for tracking range-of-motion recovery after knee surgery.</p>
+                    </div>
+
+                    <div class="glass p-8 rounded-2xl border-l-4 border-green-500 hover:bg-slate-800/50 transition">
+                        <h3 class="text-xl font-bold mb-3 text-green-300">📊 Cloud Analytics</h3>
+                        <p class="text-slate-400 text-sm">Integration with Firebase to store session data, generating long-term progress reports and flexibility trends for users.</p>
+                    </div>
+
+                    <div class="glass p-8 rounded-2xl border-l-4 border-yellow-500 hover:bg-slate-800/50 transition">
+                        <h3 class="text-xl font-bold mb-3 text-yellow-300">🗣️ Voice Assistant</h3>
+                        <p class="text-slate-400 text-sm">Integrating the WebSpeech API to provide auditory feedback (e.g., "Straighten your back") so users don't have to look at the screen.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="about" class="section">
+            <div class="max-w-2xl mx-auto text-center glass p-12 rounded-3xl border border-slate-700 shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-500"></div>
+
+                <div class="relative w-40 h-40 mx-auto mb-8 group">
+                    <div class="absolute inset-0 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-full blur opacity-50 group-hover:opacity-100 transition duration-500"></div>
+                    <img src="/static/profile.jpg" onerror="this.src='https://via.placeholder.com/150'" 
+                         alt="Developer Profile" class="relative w-full h-full object-cover rounded-full border-4 border-slate-800 shadow-2xl group-hover:scale-105 transition duration-500">
+                </div>
+
+                <h2 class="text-4xl font-bold mb-2 text-white">Developed By</h2>
+                <div class="text-2xl text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400 font-cyber mb-8">[ Shikha TIwari ]</div>
+                
+                <div class="grid grid-cols-2 gap-4 text-left max-w-sm mx-auto mb-10">
+                    <div class="p-4 bg-slate-900/80 rounded-xl border border-slate-800">
+                        <div class="text-[10px] text-slate-500 uppercase tracking-widest mb-1">Degree</div>
+                        <div class="font-bold text-slate-200">B.Tech (CSE)</div>
+                    </div>
+                    <div class="p-4 bg-slate-900/80 rounded-xl border border-slate-800">
+                        <div class="text-[10px] text-slate-500 uppercase tracking-widest mb-1">Roll No</div>
+                        <div class="font-bold text-slate-200">[248205 ]</div>
+                    </div>
+                </div>
+
+                <p class="text-slate-400 text-sm italic border-t border-slate-800 pt-6">
+                    "This project aims to democratize fitness training by making professional yoga correction accessible through standard webcam hardware."
+                </p>
+            </div>
+        </div>
+
+        <div id="dashboard" class="section">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 h-full">
+                
+                <div class="lg:col-span-8 space-y-4">
+                    <div class="flex justify-between items-center bg-slate-900/50 p-3 rounded-xl border border-slate-800">
+                        <div class="flex items-center gap-3">
+                             <div class="relative flex h-3 w-3">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+                             </div>
+                             <span class="text-xs font-bold tracking-widest text-slate-300">LIVE FEED</span>
+                        </div>
+                        
+                        <div class="flex items-center gap-3">
+                            <span class="text-[10px] text-slate-500 uppercase font-bold">Session Time</span>
+                            <div class="font-mono font-bold text-xl text-cyan-400 bg-black/30 px-3 py-1 rounded" id="session-timer">00:00</div>
+                        </div>
+                    </div>
+
+                    <div class="relative w-full aspect-video bg-black rounded-2xl overflow-hidden border-2 border-slate-700 shadow-2xl group">
+                        <img src="http://127.0.0.1:5000/video_feed" class="w-full h-full object-cover">
+                        
+                        <div class="scanner-line"></div>
+                        
+                        <div class="absolute top-4 left-4 w-8 h-8 border-t-2 border-l-2 border-cyan-500/50"></div>
+                        <div class="absolute top-4 right-4 w-8 h-8 border-t-2 border-r-2 border-cyan-500/50"></div>
+                        <div class="absolute bottom-4 left-4 w-8 h-8 border-b-2 border-l-2 border-cyan-500/50"></div>
+                        <div class="absolute bottom-4 right-4 w-8 h-8 border-b-2 border-r-2 border-cyan-500/50"></div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-4 space-y-4">
+                    
+                    <div class="glass p-5 rounded-2xl border border-slate-700 text-center">
+                        <div class="flex justify-between items-center mb-3 border-b border-slate-700 pb-2">
+                             <div class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Reference Guide</div>
+                             <div class="text-[10px] text-cyan-500">Target Form</div>
+                        </div>
+                        <div class="relative w-full h-48 bg-black/50 rounded-xl overflow-hidden group border border-slate-800">
+                            <img id="reference-img" src="https://pocketyoga.com/assets/images/poses/warrior_I_L.png" 
+                                 class="w-full h-full object-contain p-2 opacity-90 group-hover:opacity-100 transition duration-300">
+                        </div>
+                    </div>
+
+                    <div class="glass p-5 rounded-2xl border border-slate-700 max-h-[500px] overflow-y-auto custom-scrollbar">
+                        <h3 class="font-cyber text-lg mb-4 text-cyan-400 sticky top-0 bg-slate-900/90 pb-2 z-10 backdrop-blur">Select Asana</h3>
+                        
+                        <div class="space-y-6">
+                            
+                            <div>
+                                <div class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2 pl-1">Strength & Standing</div>
+                                <button onclick="setPose('warrior_i')" class="group w-full p-3 bg-slate-800/50 hover:bg-cyan-900/30 border border-slate-700 hover:border-cyan-500/50 rounded-xl text-left transition-all mb-2">
+                                    <div class="flex justify-between items-center mb-1">
+                                        <div class="font-bold text-sm text-slate-200 group-hover:text-cyan-300">Warrior I</div>
+                                        <span class="text-[10px] bg-slate-900 px-2 py-0.5 rounded text-slate-500 group-hover:text-cyan-400">Beginner</span>
+                                    </div>
+                                    <div class="text-[11px] text-slate-500">Lunge & Arms Overhead</div>
+                                </button>
+                            </div>
+
+                            <div>
+                                <div class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2 pl-1">Balance & Focus</div>
+                                <button onclick="setPose('tree')" class="group w-full p-3 bg-slate-800/50 hover:bg-cyan-900/30 border border-slate-700 hover:border-cyan-500/50 rounded-xl text-left transition-all mb-2">
+                                    <div class="flex justify-between items-center mb-1">
+                                        <div class="font-bold text-sm text-slate-200 group-hover:text-cyan-300">Tree Pose</div>
+                                        <span class="text-[10px] bg-slate-900 px-2 py-0.5 rounded text-slate-500 group-hover:text-cyan-400">Intermediate</span>
+                                    </div>
+                                    <div class="text-[11px] text-slate-500">One-leg Standing Balance</div>
+                                </button>
+                            </div>
+
+                            <div>
+                                <div class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2 pl-1">Flexibility & Spine</div>
+                                <button onclick="setPose('cobra')" class="group w-full p-3 bg-slate-800/50 hover:bg-cyan-900/30 border border-slate-700 hover:border-cyan-500/50 rounded-xl text-left transition-all mb-2">
+                                    <div class="flex justify-between items-center mb-1">
+                                        <div class="font-bold text-sm text-slate-200 group-hover:text-cyan-300">Cobra Pose</div>
+                                        <span class="text-[10px] bg-slate-900 px-2 py-0.5 rounded text-slate-500 group-hover:text-cyan-400">Backbend</span>
+                                    </div>
+                                </button>
+                                <button onclick="setPose('forward_bend')" class="group w-full p-3 bg-slate-800/50 hover:bg-cyan-900/30 border border-slate-700 hover:border-cyan-500/50 rounded-xl text-left transition-all mb-2">
+                                    <div class="flex justify-between items-center mb-1">
+                                        <div class="font-bold text-sm text-slate-200 group-hover:text-cyan-300">Forward Bend</div>
+                                        <span class="text-[10px] bg-slate-900 px-2 py-0.5 rounded text-slate-500 group-hover:text-cyan-400">Stretch</span>
+                                    </div>
+                                </button>
+                            </div>
+
+                            <div>
+                                <div class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2 pl-1">Recovery</div>
+                                <button onclick="setPose('savasana')" class="group w-full p-3 bg-slate-800/50 hover:bg-cyan-900/30 border border-slate-700 hover:border-cyan-500/50 rounded-xl text-left transition-all mb-2">
+                                    <div class="flex justify-between items-center mb-1">
+                                        <div class="font-bold text-sm text-slate-200 group-hover:text-cyan-300">Savasana</div>
+                                        <span class="text-[10px] bg-slate-900 px-2 py-0.5 rounded text-slate-500 group-hover:text-cyan-400">Relax</span>
+                                    </div>
+                                    <div class="text-[11px] text-slate-500">Corpse Pose (Lie Flat)</div>
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- 1. GLOBAL VARIABLES ---
+        let timerInterval;
+        let seconds = 0;
+
+        // --- 2. TAB SWITCHING LOGIC ---
+        function switchTab(tabId) {
+            // Hide all sections with fade effect
+            document.querySelectorAll('.section').forEach(el => {
+                el.classList.remove('active');
+                el.style.opacity = '0';
+                setTimeout(() => {
+                    if(!el.classList.contains('active')) el.style.display = 'none';
+                }, 400); // Wait for transition
+            });
+
+            // Show Target Section
+            const target = document.getElementById(tabId);
+            setTimeout(() => {
+                target.style.display = 'block';
+                setTimeout(() => {
+                    target.style.opacity = '1';
+                    target.classList.add('active');
+                }, 50);
+            }, 400);
+            
+            // Update Navigation Buttons (Highlight active tab)
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-slate-700/50', 'text-cyan-400');
+                btn.classList.add('text-slate-400');
+                if(btn.getAttribute('onclick').includes(tabId)) {
+                    btn.classList.add('bg-slate-700/50', 'text-cyan-400');
+                    btn.classList.remove('text-slate-400');
+                }
+            });
+            
+            // Start/Stop Timer based on section
+            if (tabId === 'dashboard') {
+                startTimer();
+            } else {
+                clearInterval(timerInterval);
+            }
+        }
+
+        // --- 3. SESSION TIMER LOGIC ---
+        function startTimer() {
+            clearInterval(timerInterval); // Reset if already running
+            seconds = 0;
+            timerInterval = setInterval(() => {
+                seconds++;
+                const mins = Math.floor(seconds / 60).toString().padStart(2, '0');
+                const secs = (seconds % 60).toString().padStart(2, '0');
+                document.getElementById('session-timer').innerText = `${mins}:${secs}`;
+            }, 1000);
+        }
+
+        // --- 4. POSE SELECTION & BACKEND COMMUNICATION ---
+        function setPose(poseName) {
+            // A. Send request to Python Backend
+            fetch('/set_pose', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ pose: poseName })
+            })
+            .then(res => res.json())
+            .then(data => {
+                console.log(`System switched to: ${poseName}`);
+                // Optional: Add a toast notification here
+            })
+            .catch(err => console.error("Error communicating with backend:", err));
+
+            // B. Update the Reference Image Box (Frontend Only)
+            const imgMap = {
+                'warrior_i': 'https://pocketyoga.com/assets/images/poses/warrior_I_L.png',
+                'tree': 'https://pocketyoga.com/assets/images/poses/tree_L.png',
+                'cobra': 'https://pocketyoga.com/assets/images/poses/cobra_L.png',
+                'forward_bend': 'https://pocketyoga.com/assets/images/poses/forward_bend_seated_L.png',
+                'savasana': 'https://pocketyoga.com/assets/images/poses/corpse_L.png'
+            };
+            
+            const refImg = document.getElementById('reference-img');
+            
+            // Fade out, change src, fade in
+            refImg.style.opacity = '0';
+            setTimeout(() => {
+                refImg.src = imgMap[poseName] || 'https://via.placeholder.com/300?text=No+Image';
+                refImg.style.opacity = '0.9';
+            }, 200);
+        }
+    </script>
+</body>
+</html>
